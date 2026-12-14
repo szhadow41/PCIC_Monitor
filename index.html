@@ -762,7 +762,7 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
   <div class="uw-tab-bar">
     <button type="button" class="uw-tab-btn active" id="uwTabDossierBtn">📊 Operations Dossier</button>
     <button type="button" class="uw-tab-btn" id="uwTabIpcrBtn">🏛️ Government IPCR</button>
-    <button type="button" class="uw-tab-btn" id="uwTabComplianceBtn">⭐ Report Compliance</button>
+    <button type="button" class="uw-tab-btn" id="uwTabComplianceBtn">⭐ Final Rating</button>
   </div>
 
   <div id="uwDossierView" style="display:flex;flex-direction:column;gap:14px">
@@ -5461,7 +5461,7 @@ function switchUwTab(tab){
   if(cBtn) cBtn.classList.toggle('active', tab === 'compliance');
   if(prnBtn){
     if(tab === 'ipcr') prnBtn.innerHTML = '🖨️ Print IPCR Form';
-    else if(tab === 'compliance') prnBtn.innerHTML = '🖨️ Print Assessment';
+    else if(tab === 'compliance') prnBtn.innerHTML = '🖨️ Print Final Rating';
     else prnBtn.innerHTML = '🖨️ Print Dossier';
   }
   if(tab === 'compliance'){
