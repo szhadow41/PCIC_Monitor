@@ -692,7 +692,7 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
       <span class="verdict-chip verdict-cond" style="font-size:.74rem;padding:4px 10px">60–79% PROBATION</span>
       <span class="verdict-chip verdict-fail" style="font-size:.74rem;padding:4px 10px">&lt;60% CONDITIONAL</span>
     </div>
-    <div><strong>Overall Score (v2 Enhanced):</strong> GPS 25% + Total Farmers 25% + ADSS 20% + CFIDP 15% + AGRI-AGRA 7.5% + Regular 7.5%.</div>
+    <div><strong>Overall Score (v2 Enhanced):</strong> RSBSA GPS 25% + RSBSA Farmers 25% + ADSS Farmers 20% + CFIDP Farmers 15% + Agri-Agra GPS 7.5% + Regular Program GPS 7.5%.</div>
     <div><strong>Dynamic Normalization:</strong> Inactive programs with no targets and no production in an LGU are marked exempt, and their weights are proportionally redistributed across active programs.</div>
     <div><strong>Territory Equity:</strong> Percentage of assigned LGUs meeting the ≥80% benchmark. Click any underwriter name or <strong>📊 Scorecard</strong> to open their full performance dossier &amp; Government IPCR.</div>
     <div><strong>Progress Columns:</strong> Shown automatically when a baseline is selected in <em>Compare vs</em>. Currently measuring <span id="progressDirHelp">selected quarter vs current data (Actual + Forecast)</span> (each compared % capped at 100%).</div>
@@ -784,8 +784,8 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
       </div>
       <div class="uw-stat-box">
         <div class="uw-stat-val" id="uwCardTotalFarmers">0</div>
-        <div class="uw-stat-lbl">Total Farmers Covered</div>
-        <div class="uw-stat-hint" id="uwCardGpsSum">GPS: ₱0.00M</div>
+        <div class="uw-stat-lbl">RSBSA Farmers Covered</div>
+        <div class="uw-stat-hint" id="uwCardGpsSum">RSBSA GPS: ₱0.00M</div>
       </div>
     </div>
 
@@ -807,12 +807,12 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
             <tr>
               <th>Municipality</th>
               <th>Province</th>
-              <th>Farmers (YTD/Tgt)</th>
-              <th>GPS (YTD/Tgt)</th>
-              <th>CFIDP %</th>
-              <th>ADSS %</th>
-              <th>AGRI %</th>
-              <th>Regular %</th>
+              <th>RSBSA Farmers (YTD/Tgt)</th>
+              <th>RSBSA GPS (YTD/Tgt)</th>
+              <th>CFIDP Farmers %</th>
+              <th>ADSS Farmers %</th>
+              <th>Agri-Agra GPS %</th>
+              <th>Regular Program GPS %</th>
               <th>Overall</th>
               <th>Verdict</th>
             </tr>
@@ -922,12 +922,12 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
           <tr>
             <th style="min-width:180px;text-align:left">Underwriter</th>
             <th>Current Score</th>
-            <th title="Number of Farmers">Farmers (NOF)</th>
-            <th title="GPS Premium in Millions">GPS (M)</th>
-            <th title="CFIDP Count">CFIDP</th>
-            <th title="ADSS Count">ADSS</th>
-            <th title="AGRI-AGRA Count">AGRI-AGRA</th>
-            <th title="Regular Count">Regular</th>
+            <th title="RSBSA Farmers (Number of Farmers)">RSBSA Farmers</th>
+            <th title="RSBSA GPS in Millions">RSBSA GPS (M)</th>
+            <th title="CFIDP Farmers Count">CFIDP Farmers</th>
+            <th title="ADSS Farmers Count">ADSS Farmers</th>
+            <th title="Agri-Agra GPS in Millions">Agri-Agra GPS</th>
+            <th title="Regular Program GPS in Millions">Regular Program GPS</th>
             <th style="min-width:140px">Projected Score</th>
           </tr>
         </thead>
@@ -944,12 +944,12 @@ td.prev-col .cell-num{color:#475569;font-weight:500}
         <thead>
           <tr>
             <th style="min-width:160px;text-align:left">Province</th>
-            <th title="Number of Farmers">Farmers (NOF)</th>
-            <th title="GPS Premium in Millions">GPS (M)</th>
-            <th title="CFIDP Count">CFIDP</th>
-            <th title="ADSS Count">ADSS</th>
-            <th title="AGRI-AGRA Count">AGRI-AGRA</th>
-            <th title="Regular Count">Regular</th>
+            <th title="RSBSA Farmers (Number of Farmers)">RSBSA Farmers</th>
+            <th title="RSBSA GPS in Millions">RSBSA GPS (M)</th>
+            <th title="CFIDP Farmers Count">CFIDP Farmers</th>
+            <th title="ADSS Farmers Count">ADSS Farmers</th>
+            <th title="Agri-Agra GPS in Millions">Agri-Agra GPS</th>
+            <th title="Regular Program GPS in Millions">Regular Program GPS</th>
           </tr>
         </thead>
         <tbody id="fcProvTableBody"></tbody>
@@ -1028,12 +1028,12 @@ function getActiveLayout(mode,includeProg){
   if(mode==='yoy'){
     const colGroups=[
       {label:'Crops',cols:['rice','ricePrev','corn','cornPrev','hvc','hvcPrev','fsh','fshPrev','liv','livPrev','nca','ncaPrev']},
-      {label:'Total Farmers',cols:['totalFarmers','totalFarmersPrev','totalYoyDelta','totalYoyPct']},
-      {label:'CFIDP',cols:['cfidp26','cfidpPrev','cfidpYoyDelta','cfidpYoyPct']},
-      {label:'ADSS',cols:['adss26','adssPrev','adssYoyDelta','adssYoyPct']},
-      {label:'AGRI-AGRA',cols:['agriAgra','agriAgraPrev','agriYoyDelta','agriYoyPct']},
-      {label:'Regular Premium',cols:['regular','regularPrev','regularYoyDelta','regularYoyPct']},
-      {label:'GPS Premium',cols:['gps2026','gpsPrev','gpsYoyDelta','gpsYoyPct']},
+      {label:'RSBSA Farmers',cols:['totalFarmers','totalFarmersPrev','totalYoyDelta','totalYoyPct']},
+      {label:'CFIDP Farmers',cols:['cfidp26','cfidpPrev','cfidpYoyDelta','cfidpYoyPct']},
+      {label:'ADSS Farmers',cols:['adss26','adssPrev','adssYoyDelta','adssYoyPct']},
+      {label:'Agri-Agra GPS',cols:['agriAgra','agriAgraPrev','agriYoyDelta','agriYoyPct']},
+      {label:'Regular Program GPS',cols:['regular','regularPrev','regularYoyDelta','regularYoyPct']},
+      {label:'RSBSA GPS',cols:['gps2026','gpsPrev','gpsYoyDelta','gpsYoyPct']},
       {label:'Progress Rating',cols:['overall']}
     ];
     const columns=[
@@ -1050,12 +1050,12 @@ function getActiveLayout(mode,includeProg){
   }else if(mode==='3way'){
     const colGroups=filterProg([
       {label:'Crops',cols:['rice','rice25','ricePrev','corn','corn25','cornPrev','hvc','hvc25','hvcPrev','fsh','fsh25','fshPrev','liv','liv25','livPrev','nca','nca25','ncaPrev']},
-      {label:'Total Farmers',cols:['totalFarmers','totalFarmers25','totalFarmersPrev','totalPct','totalProg','totalYoyPct']},
-      {label:'CFIDP',cols:['cfidp26','cfidp25','cfidpPrev','cfidpPct','cfidpProg','cfidpYoyPct']},
-      {label:'ADSS',cols:['adss26','adss25','adssPrev','adssPct','adssProg','adssYoyPct']},
-      {label:'AGRI-AGRA',cols:['agriAgra','agriAgra25','agriAgraPrev','agriAgraPct','agriProg','agriYoyPct']},
-      {label:'Regular Premium',cols:['regular','regular25','regularPrev','regularPct','regularProg','regularYoyPct']},
-      {label:'GPS Premium',cols:['gps2026','gps2025','gpsPrev','gpsPct','gpsProg','gpsYoyPct']},
+      {label:'RSBSA Farmers',cols:['totalFarmers','totalFarmers25','totalFarmersPrev','totalPct','totalProg','totalYoyPct']},
+      {label:'CFIDP Farmers',cols:['cfidp26','cfidp25','cfidpPrev','cfidpPct','cfidpProg','cfidpYoyPct']},
+      {label:'ADSS Farmers',cols:['adss26','adss25','adssPrev','adssPct','adssProg','adssYoyPct']},
+      {label:'Agri-Agra GPS',cols:['agriAgra','agriAgra25','agriAgraPrev','agriAgraPct','agriProg','agriYoyPct']},
+      {label:'Regular Program GPS',cols:['regular','regular25','regularPrev','regularPct','regularProg','regularYoyPct']},
+      {label:'RSBSA GPS',cols:['gps2026','gps2025','gpsPrev','gpsPct','gpsProg','gpsYoyPct']},
       {label:'Progress Rating',cols:['overall','progress']}
     ]);
     const columns=[
@@ -1073,12 +1073,12 @@ function getActiveLayout(mode,includeProg){
     // Default 'target' mode
     const colGroups=filterProg([
       {label:'Crops',cols:['rice','rice25','corn','corn25','hvc','hvc25','fsh','fsh25','liv','liv25','nca','nca25']},
-      {label:'Total Farmers',cols:['totalFarmers','totalFarmers25','totalPct','totalProg']},
-      {label:'CFIDP',cols:['cfidp26','cfidp25','cfidpPct','cfidpProg']},
-      {label:'ADSS',cols:['adss26','adss25','adssPct','adssProg']},
-      {label:'AGRI-AGRA',cols:['agriAgra','agriAgra25','agriAgraPct','agriProg']},
-      {label:'Regular Premium',cols:['regular','regular25','regularPct','regularProg']},
-      {label:'GPS Premium',cols:['gps2026','gps2025','gpsPct','gpsProg']},
+      {label:'RSBSA Farmers',cols:['totalFarmers','totalFarmers25','totalPct','totalProg']},
+      {label:'CFIDP Farmers',cols:['cfidp26','cfidp25','cfidpPct','cfidpProg']},
+      {label:'ADSS Farmers',cols:['adss26','adss25','adssPct','adssProg']},
+      {label:'Agri-Agra GPS',cols:['agriAgra','agriAgra25','agriAgraPct','agriProg']},
+      {label:'Regular Program GPS',cols:['regular','regular25','regularPct','regularProg']},
+      {label:'RSBSA GPS',cols:['gps2026','gps2025','gpsPct','gpsProg']},
       {label:'Progress Rating',cols:['overall','progress']}
     ]);
     const columns=[
@@ -1106,12 +1106,12 @@ const colLabels={
   fsh:'FSH',fsh25:'FSH Tgt',fshPrev:'FSH 2025',
   liv:'LIV',liv25:'LIV Tgt',livPrev:'LIV 2025',
   nca:'NCA',nca25:'NCA Tgt',ncaPrev:'NCA 2025',
-  totalFarmers:'Farmers YTD',totalFarmers25:"Farmers Tgt",totalFarmersPrev:"Farmers 2025",totalPct:'Total %',totalYoyDelta:'Farmers YoY ±',totalYoyPct:'Farmers YoY %',
-  cfidp26:"CFIDP YTD",cfidp25:"CFIDP Tgt",cfidpPrev:"CFIDP 2025",cfidpPct:'CFIDP %',cfidpYoyDelta:'CFIDP YoY ±',cfidpYoyPct:'CFIDP YoY %',
-  adss26:"ADSS YTD",adss25:"ADSS Tgt",adssPrev:"ADSS 2025",adssPct:'ADSS %',adssYoyDelta:'ADSS YoY ±',adssYoyPct:'ADSS YoY %',
-  agriAgra:'AGRI-AGRA YTD',agriAgra25:"AGRI-AGRA Tgt",agriAgraPrev:"AGRI-AGRA 2025",agriAgraPct:'AGRI-AGRA %',agriYoyDelta:'AGRI-AGRA YoY ±',agriYoyPct:'AGRI-AGRA YoY %',
-  regular:'Regular YTD',regular25:"Regular Tgt",regularPrev:"Regular 2025",regularPct:'Regular %',regularYoyDelta:'Regular YoY ±',regularYoyPct:'Regular YoY %',
-  gps2026:'GPS YTD',gps2025:'GPS Tgt',gpsPrev:"GPS 2025",gpsPct:'GPS %',gpsYoyDelta:'GPS YoY ±',gpsYoyPct:'GPS YoY %',
+  totalFarmers:'RSBSA Farmers YTD',totalFarmers25:"RSBSA Farmers Tgt",totalFarmersPrev:"RSBSA Farmers 2025",totalPct:'RSBSA Farmers %',totalYoyDelta:'RSBSA Farmers YoY ±',totalYoyPct:'RSBSA Farmers YoY %',
+  cfidp26:"CFIDP Farmers YTD",cfidp25:"CFIDP Farmers Tgt",cfidpPrev:"CFIDP Farmers 2025",cfidpPct:'CFIDP Farmers %',cfidpYoyDelta:'CFIDP Farmers YoY ±',cfidpYoyPct:'CFIDP Farmers YoY %',
+  adss26:"ADSS Farmers YTD",adss25:"ADSS Farmers Tgt",adssPrev:"ADSS Farmers 2025",adssPct:'ADSS Farmers %',adssYoyDelta:'ADSS Farmers YoY ±',adssYoyPct:'ADSS Farmers YoY %',
+  agriAgra:'Agri-Agra GPS YTD',agriAgra25:"Agri-Agra GPS Tgt",agriAgraPrev:"Agri-Agra GPS 2025",agriAgraPct:'Agri-Agra GPS %',agriYoyDelta:'Agri-Agra GPS YoY ±',agriYoyPct:'Agri-Agra GPS YoY %',
+  regular:'Regular Program GPS YTD',regular25:"Regular Program GPS Tgt",regularPrev:"Regular Program GPS 2025",regularPct:'Regular Program GPS %',regularYoyDelta:'Regular Program GPS YoY ±',regularYoyPct:'Regular Program GPS YoY %',
+  gps2026:'RSBSA GPS YTD',gps2025:'RSBSA GPS Tgt',gpsPrev:"RSBSA GPS 2025",gpsPct:'RSBSA GPS %',gpsYoyDelta:'RSBSA GPS YoY ±',gpsYoyPct:'RSBSA GPS YoY %',
   overall:'Overall Score'
 };
 // Frozen CSV headers (byte-identical to pre-redesign labels; do not edit)
@@ -1792,12 +1792,12 @@ function loadQuarters(){
 }
 const QC_COMPONENTS=[
   {key:'overall',label:'Overall Score',field:'overall'},
-  {key:'gps',label:'GPS Premium',field:'gpsPct'},
-  {key:'total',label:'Total Farmers',field:'totalPct'},
-  {key:'adss',label:'ADSS',field:'adssPct'},
-  {key:'cfidp',label:'CFIDP',field:'cfidpPct'},
-  {key:'agri',label:'AGRI-AGRA',field:'agriAgraPct'},
-  {key:'regular',label:'Regular Premium',field:'regularPct'}
+  {key:'gps',label:'RSBSA GPS',field:'gpsPct'},
+  {key:'total',label:'RSBSA Farmers',field:'totalPct'},
+  {key:'adss',label:'ADSS Farmers',field:'adssPct'},
+  {key:'cfidp',label:'CFIDP Farmers',field:'cfidpPct'},
+  {key:'agri',label:'Agri-Agra GPS',field:'agriAgraPct'},
+  {key:'regular',label:'Regular Program GPS',field:'regularPct'}
 ];
 let qcFrom='',qcTo='',qcMetric='overall',qcRankMode='composite',qcTouched=false;
 const qcAssumptions=new Map();
@@ -2960,7 +2960,7 @@ function buildScoringGuideHTML(){
         </div>
         <div class="dash-guide-card">
           <div class="dash-guide-card-title">📊 Fair IPCR (70% · Option 1)</div>
-          <div>6-MFO CSC score (<strong>Farmers 25%</strong>, <strong>GPS 25%</strong>, <strong>ADSS 20%</strong>, <strong>CFIDP 15%</strong>, <strong>Agri-Agra 7.5%</strong>, <strong>Regular 7.5%</strong>; 0-target MFOs exempt) + <strong>Workload Bonus</strong>:</div>
+          <div>6-MFO CSC score (<strong>RSBSA Farmers 25%</strong>, <strong>RSBSA GPS 25%</strong>, <strong>ADSS Farmers 20%</strong>, <strong>CFIDP Farmers 15%</strong>, <strong>Agri-Agra GPS 7.5%</strong>, <strong>Regular Program GPS 7.5%</strong>; 0-target MFOs exempt) + <strong>Workload Bonus</strong>:</div>
           <ul>
             <li><strong>&gt;1.00× avg load:</strong> earns <strong>+0.00 to +0.35</strong> scaled by accomplishment %</li>
             <li><strong>≤1.00× load:</strong> keeps 100% of CSC score (zero penalty)</li>
@@ -3062,12 +3062,12 @@ function buildDashboardHTML(uwOrder, uwMap){
   const gYoyHtml=(gt.gpsYoyPct!==''&&gt.gpsYoyPct!==undefined)?`<span class="${parseFloat(gt.gpsYoyPct)>=0?'yoy-pos':'yoy-neg'}">${parseFloat(gt.gpsYoyPct)>0?'▲ +':(parseFloat(gt.gpsYoyPct)<0?'▼ ':'')}${gt.gpsYoyPct}% YoY</span>`:'';
 
   const programs=[
-    {name:'GPS Premium',wt:'25%',ytd:'₱'+fmtNum(gt.gps2026)+'M',tgt:'₱'+fmtNum(gt.gps2025)+'M',pct:gt.gpsPct,yoy:gt.gpsYoyPct},
-    {name:'Total Farmers',wt:'25%',ytd:fmtNum(gt.totalFarmers),tgt:fmtNum(gt.totalFarmers25),pct:gt.totalPct,yoy:gt.totalYoyPct},
-    {name:'ADSS',wt:'20%',ytd:fmtNum(gt.adss26),tgt:fmtNum(gt.adss25),pct:gt.adssPct,yoy:gt.adssYoyPct},
-    {name:'CFIDP',wt:'15%',ytd:fmtNum(gt.cfidp26),tgt:fmtNum(gt.cfidp25),pct:gt.cfidpPct,yoy:gt.cfidpYoyPct},
-    {name:'AGRI-AGRA',wt:'7.5%',ytd:'₱'+fmtNum(gt.agriAgra)+'M',tgt:'₱'+fmtNum(gt.agriAgra25)+'M',pct:gt.agriAgraPct,yoy:gt.agriYoyPct},
-    {name:'Regular Premium',wt:'7.5%',ytd:'₱'+fmtNum(gt.regular)+'M',tgt:'₱'+fmtNum(gt.regular25)+'M',pct:gt.regularPct,yoy:gt.regularYoyPct}
+    {name:'RSBSA GPS',wt:'25%',ytd:'₱'+fmtNum(gt.gps2026)+'M',tgt:'₱'+fmtNum(gt.gps2025)+'M',pct:gt.gpsPct,yoy:gt.gpsYoyPct},
+    {name:'RSBSA Farmers',wt:'25%',ytd:fmtNum(gt.totalFarmers),tgt:fmtNum(gt.totalFarmers25),pct:gt.totalPct,yoy:gt.totalYoyPct},
+    {name:'ADSS Farmers',wt:'20%',ytd:fmtNum(gt.adss26),tgt:fmtNum(gt.adss25),pct:gt.adssPct,yoy:gt.adssYoyPct},
+    {name:'CFIDP Farmers',wt:'15%',ytd:fmtNum(gt.cfidp26),tgt:fmtNum(gt.cfidp25),pct:gt.cfidpPct,yoy:gt.cfidpYoyPct},
+    {name:'Agri-Agra GPS',wt:'7.5%',ytd:'₱'+fmtNum(gt.agriAgra)+'M',tgt:'₱'+fmtNum(gt.agriAgra25)+'M',pct:gt.agriAgraPct,yoy:gt.agriYoyPct},
+    {name:'Regular Program GPS',wt:'7.5%',ytd:'₱'+fmtNum(gt.regular)+'M',tgt:'₱'+fmtNum(gt.regular25)+'M',pct:gt.regularPct,yoy:gt.regularYoyPct}
   ];
 
   const filteredUwRows=dashUwRows.filter(r=>dashUwStatusFilter==='all'||r.status===dashUwStatusFilter);
@@ -3084,8 +3084,8 @@ function buildDashboardHTML(uwOrder, uwMap){
       </div>
       <div class="dash-mini-bar"><div class="dash-mini-fill ${fillClsOf(pOv)}" style="width:${barWidth(pOv)}"></div></div>
       <div class="dash-prov-stats">
-        <span>${pCount} LGUs • ${fmtNum(pt.totalFarmers)} farmers</span>
-        <span>GPS ₱${fmtNum(pt.gps2026)}M</span>
+        <span>${pCount} LGUs • ${fmtNum(pt.totalFarmers)} RSBSA farmers</span>
+        <span>RSBSA GPS ₱${fmtNum(pt.gps2026)}M</span>
       </div>
     </div>`;
   }).join('');
@@ -3113,7 +3113,7 @@ function buildDashboardHTML(uwOrder, uwMap){
       </div>
       <div class="dash-kpi kpi-${farmersPctNum>=80?'high':(farmersPctNum>=60?'mid':'low')}">
         <div class="dash-kpi-top">
-          <span class="dash-kpi-lbl">Total Farmers Insured</span>
+          <span class="dash-kpi-lbl">RSBSA Farmers</span>
           <span class="${pctClass(gt.totalPct)}" style="font-size:.76rem">${fmtPct(gt.totalPct)}</span>
         </div>
         <div class="dash-kpi-val" id="statFarmers">${fmtNum(gt.totalFarmers||0)}</div>
@@ -3122,7 +3122,7 @@ function buildDashboardHTML(uwOrder, uwMap){
       </div>
       <div class="dash-kpi kpi-${gpsPctNum>=80?'high':(gpsPctNum>=60?'mid':'low')}">
         <div class="dash-kpi-top">
-          <span class="dash-kpi-lbl">GPS Premium (₱M)</span>
+          <span class="dash-kpi-lbl">RSBSA GPS (₱M)</span>
           <span class="${pctClass(gt.gpsPct)}" style="font-size:.76rem">${fmtPct(gt.gpsPct)}</span>
         </div>
         <div class="dash-kpi-val">₱${fmtNum(gt.gps2026||0)}M</div>
@@ -4571,7 +4571,7 @@ document.getElementById('fcModal').addEventListener('click', function(e){ if(e.t
 
 function buildDetailRankingHTML(sCol,sDir){
   const cols=['rice','corn','hvc','liv','fsh','nca','totalFarmers','cfidp26','adss26','agriAgra','regular','gps2026'];
-  const labels=['Rice','Corn','HVC','LIV','FSH','NCA','Farmers YTD','CFIDP YTD','ADSS YTD','AGRI-AGRA YTD','Regular YTD','GPS YTD'];
+  const labels=['Rice','Corn','HVC','LIV','FSH','NCA','RSBSA Farmers YTD','CFIDP Farmers YTD','ADSS Farmers YTD','Agri-Agra GPS YTD','Regular Program GPS YTD','RSBSA GPS YTD'];
   const rows=[];
   const maxs={};
   for(let i=0;i<cols.length;i++) maxs[cols[i]]=1;
@@ -4629,7 +4629,7 @@ function getRatingVerdictHtml(score){
 
 function buildRankingHTML(sortCol,sortDir){
   const rankKeys=['totalPct','cfidpPct','adssPct','agriAgraPct','regularPct','gpsPct','equityRate','overall'];
-  const rankLabels=['Total %','CFIDP %','ADSS %','AGRI-AGRA %','Regular %','GPS %','Territory Equity','Overall Score'];
+  const rankLabels=['RSBSA Farmers %','CFIDP Farmers %','ADSS Farmers %','Agri-Agra GPS %','Regular Program GPS %','RSBSA GPS %','Territory Equity','Overall Score'];
   const uwRank=[];
   const uwMap=(cachedUwMap&&Object.keys(cachedUwMap).length)?cachedUwMap:{};
   if(!Object.keys(uwMap).length){
@@ -4800,15 +4800,15 @@ function openUwScorecard(uw, preferredCode){
   document.getElementById('uwCardDispersion').textContent=`Min: ${minM}% • Max: ${maxM}%`;
 
   document.getElementById('uwCardTotalFarmers').textContent=fmtNum(totals.totalFarmers);
-  document.getElementById('uwCardGpsSum').textContent=`GPS: ₱${(totals.gps2026||0).toFixed(2)}M`;
+  document.getElementById('uwCardGpsSum').textContent=`RSBSA GPS: ₱${(totals.gps2026||0).toFixed(2)}M`;
 
   const progs=[
-    {label:'Government Premium Subsidy (GPS)',weight:25,pct:parseFloat(totals.gpsPct)||0,act:(totals.gps2026||0).toFixed(3)+'M',tgt:(totals.gps2025||0).toFixed(3)+'M',prev:(totals.gpsPrev||0).toFixed(3)+'M',yoy:yoyOf(totals.gps2026, totals.gpsPrev)},
-    {label:'Total Farmers (RSBSA)',weight:25,pct:parseFloat(totals.totalPct)||0,act:fmtNum(totals.totalFarmers),tgt:fmtNum(totals.totalFarmers25),prev:fmtNum(totals.totalFarmersPrev),yoy:yoyOf(totals.totalFarmers, totals.totalFarmersPrev)},
-    {label:'ADSS (CLTI Credit)',weight:20,pct:parseFloat(totals.adssPct)||0,act:fmtNum(totals.adss26),tgt:fmtNum(totals.adss25),prev:fmtNum(totals.adssPrev),yoy:yoyOf(totals.adss26, totals.adssPrev)},
-    {label:'CFIDP (Coconut Industry)',weight:15,pct:parseFloat(totals.cfidpPct)||0,act:fmtNum(totals.cfidp26),tgt:fmtNum(totals.cfidp25),prev:fmtNum(totals.cfidpPrev),yoy:yoyOf(totals.cfidp26, totals.cfidpPrev)},
-    {label:'AGRI-AGRA Special Programs',weight:7.5,pct:parseFloat(totals.agriAgraPct)||0,act:(totals.agriAgra||0).toFixed(2),tgt:(totals.agriAgra25||0).toFixed(2),prev:(totals.agriAgraPrev||0).toFixed(2),yoy:yoyOf(totals.agriAgra, totals.agriAgraPrev)},
-    {label:'PCIC Regular Programs',weight:7.5,pct:parseFloat(totals.regularPct)||0,act:(totals.regular||0).toFixed(2),tgt:(totals.regular25||0).toFixed(2),prev:(totals.regularPrev||0).toFixed(2),yoy:yoyOf(totals.regular, totals.regularPrev)}
+    {label:'RSBSA GPS',weight:25,pct:parseFloat(totals.gpsPct)||0,act:(totals.gps2026||0).toFixed(3)+'M',tgt:(totals.gps2025||0).toFixed(3)+'M',prev:(totals.gpsPrev||0).toFixed(3)+'M',yoy:yoyOf(totals.gps2026, totals.gpsPrev)},
+    {label:'RSBSA Farmers',weight:25,pct:parseFloat(totals.totalPct)||0,act:fmtNum(totals.totalFarmers),tgt:fmtNum(totals.totalFarmers25),prev:fmtNum(totals.totalFarmersPrev),yoy:yoyOf(totals.totalFarmers, totals.totalFarmersPrev)},
+    {label:'ADSS Farmers',weight:20,pct:parseFloat(totals.adssPct)||0,act:fmtNum(totals.adss26),tgt:fmtNum(totals.adss25),prev:fmtNum(totals.adssPrev),yoy:yoyOf(totals.adss26, totals.adssPrev)},
+    {label:'CFIDP Farmers',weight:15,pct:parseFloat(totals.cfidpPct)||0,act:fmtNum(totals.cfidp26),tgt:fmtNum(totals.cfidp25),prev:fmtNum(totals.cfidpPrev),yoy:yoyOf(totals.cfidp26, totals.cfidpPrev)},
+    {label:'Agri-Agra GPS',weight:7.5,pct:parseFloat(totals.agriAgraPct)||0,act:(totals.agriAgra||0).toFixed(2),tgt:(totals.agriAgra25||0).toFixed(2),prev:(totals.agriAgraPrev||0).toFixed(2),yoy:yoyOf(totals.agriAgra, totals.agriAgraPrev)},
+    {label:'Regular Program GPS',weight:7.5,pct:parseFloat(totals.regularPct)||0,act:(totals.regular||0).toFixed(2),tgt:(totals.regular25||0).toFixed(2),prev:(totals.regularPrev||0).toFixed(2),yoy:yoyOf(totals.regular, totals.regularPrev)}
   ];
 
   let progHtml='';
@@ -4892,7 +4892,7 @@ function openUwScorecard(uw, preferredCode){
   // Populate IPCR Form (Dynamic Normalization + Option 1 Workload Difficulty Bonus)
   const ipcrMfos = [
     {
-      mfo: 'MFO 1: Farmers Insured under RSBSA Program',
+      mfo: 'MFO 1: RSBSA Farmers',
       desc: 'Individual smallholder farmers enrolled & insured (Rice, Corn, HVC, Livestock, Fisheries, NCA)',
       tgtStr: fmtNum(totals.totalFarmers25),
       actStr: fmtNum(totals.totalFarmers),
@@ -4901,8 +4901,8 @@ function openUwScorecard(uw, preferredCode){
       weight: 25.0
     },
     {
-      mfo: 'MFO 2: Government Premium Subsidy (GPS) Generation',
-      desc: 'Volume of premium subsidy mobilized (₱ Millions)',
+      mfo: 'MFO 2: RSBSA GPS',
+      desc: 'Volume of RSBSA Government Premium Subsidy mobilized (₱ Millions)',
       tgtStr: '₱' + (totals.gps2025 || 0).toFixed(3) + 'M',
       actStr: '₱' + (totals.gps2026 || 0).toFixed(3) + 'M',
       pct: parseFloat(totals.gpsPct) || 0,
@@ -4910,7 +4910,7 @@ function openUwScorecard(uw, preferredCode){
       weight: 25.0
     },
     {
-      mfo: 'MFO 3: Lending / Institutional Credit Coverage (ADSS)',
+      mfo: 'MFO 3: ADSS Farmers',
       desc: 'Credit Life & Term Insurance coverage for borrowing agrarian reform beneficiaries & small farmers',
       tgtStr: fmtNum(totals.adss25),
       actStr: fmtNum(totals.adss26),
@@ -4919,7 +4919,7 @@ function openUwScorecard(uw, preferredCode){
       weight: 20.0
     },
     {
-      mfo: 'MFO 4: Coconut Farmers Industry Dev. Plan (CFIDP)',
+      mfo: 'MFO 4: CFIDP Farmers',
       desc: 'Special insurance coverage for coconut farmers & farmworkers under RA 11524',
       tgtStr: fmtNum(totals.cfidp25),
       actStr: fmtNum(totals.cfidp26),
@@ -4928,8 +4928,8 @@ function openUwScorecard(uw, preferredCode){
       weight: 15.0
     },
     {
-      mfo: 'MFO 5: Special Lending & Agri-Agra Coverage',
-      desc: 'Agri-Agra penal credit and special institutional window policies',
+      mfo: 'MFO 5: Agri-Agra GPS',
+      desc: 'Agri-Agra penal credit and special institutional window policies (₱ Millions)',
       tgtStr: (totals.agriAgra25 || 0).toFixed(2),
       actStr: (totals.agriAgra || 0).toFixed(2),
       pct: parseFloat(totals.agriAgraPct) || 0,
@@ -4937,8 +4937,8 @@ function openUwScorecard(uw, preferredCode){
       weight: 7.5
     },
     {
-      mfo: 'MFO 6: PCIC Regular & Commercial Lines',
-      desc: 'Non-subsidized commercial and self-financed insurance policies',
+      mfo: 'MFO 6: Regular Program GPS',
+      desc: 'Non-subsidized commercial and self-financed insurance policies (₱ Millions)',
       tgtStr: (totals.regular25 || 0).toFixed(2),
       actStr: (totals.regular || 0).toFixed(2),
       pct: parseFloat(totals.regularPct) || 0,
@@ -5588,7 +5588,7 @@ function populateTopBar(){
         <button type="button" class="btn btn-outline btn-sm" id="displayMenuBtn" aria-haspopup="true" aria-expanded="false">🎛️ Display ▾</button>
         <div class="dropdown-menu" id="displayMenu" role="menu">
           <div class="menu-section-lbl">Table Layout</div>
-          <button type="button" class="menu-item" id="cropsToggleBtn" title="Toggle detailed 12 crop columns vs summary Total Farmers">${hideCrops?'🌾 Show Crops':'🌾 Hide Crops'}</button>
+          <button type="button" class="menu-item" id="cropsToggleBtn" title="Toggle detailed 12 crop columns vs summary RSBSA Farmers">${hideCrops?'🌾 Show Crops':'🌾 Hide Crops'}</button>
           <button type="button" class="menu-item tables-only-ctrl" id="collapseAllBtn" title="Collapse or expand all underwriter sections">${sectionsCollapsed?'⊞ Expand All':'⊟ Collapse All'}</button>
           <button type="button" class="menu-item" id="densityBtn">${compactMode?'Comfortable Rows':'Compact Rows'}</button>
           <div class="menu-divider tables-only-ctrl"></div>
